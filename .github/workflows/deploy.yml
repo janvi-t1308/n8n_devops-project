@@ -1,0 +1,28 @@
+name: Deploy N8N
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - ./deploy
+
+jobs:
+  deploy-app:
+    runs-on: ubuntu-latest
+
+    steps: 
+      - name: VM login
+        uses: appleboy/ssh-action
+        with: 
+          host: ${{secret}}
+          username: ${{secret}}
+          key: ${{secret}}
+    
+      - name: Copy compose
+        uses: appleboy/scp-action
+
+      - name: deploy on azure
+        run: |
+          docker compose pull 
+          docker compose up -d     

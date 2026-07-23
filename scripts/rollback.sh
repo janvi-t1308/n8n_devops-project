@@ -7,10 +7,12 @@
 
 set -euo pipefail
 
+source "$(dirname "$0")/common.sh"
+
 validate_argument_count(){
 
-    if [ $# -ne 3 ]; then
-        echo "[ERROR] - Usage: $0 <backup_folder> <compose-dir> <script_dir>"
+    if [ $# -ne 0 ]; then
+        echo "[ERROR] - Usage: $0"
         exit 1
     fi
 }
@@ -40,13 +42,13 @@ deploy_previous_compose_version() {
 
     echo "[INFO] - Restoring $(basename "$PREVIOUS_COMPOSE")"
 
-    cp "$PREVIOUS_COMPOSE" "$COMPOSE_DIR/docker-compose.yml"
+    cp "$PREVIOUS_COMPOSE" "${RUNTIME_COMPOSE}"
 
-    echo "[INFO] - Previous docker compose restored in the main dir"
+    echo "[INFO] - Previous docker compose restored in the runtime dir"
 
-    docker compose -f "$COMPOSE_DIR/docker-compose.yml" pull
+    docker compose -f "${RUNTIME_COMPOSE}" pull
 
-    docker compose -f "$COMPOSE_DIR/docker-compose.yml" up -d
+    docker compose -f "${RUNTIME_COMPOSE}" up -d
 
 }
 
@@ -58,17 +60,12 @@ main (){
 
     validate_argument_count "$@"
 
-    COMPOSE_BACKUP_DIR="$1"
-    COMPOSE_DIR="$2"
-    SCRIPT_DIR="$3"
-
     restore_previous_compose
 
     deploy_previous_compose_version
 
     if "$SCRIPT_DIR/health-check.sh" ; then
         echo "[SUCCESS] - Rollback completed successfully"
-        return
     else
         echo "[ERROR] - Rollback failed"
         exit 1

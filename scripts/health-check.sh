@@ -11,10 +11,11 @@
 
 set -euo pipefail
 
-CONTAINER_SUCCESS_STATUS="running"
-MAX_WAIT_TIME=5
-MAX_RETRIES=10
-APP_URL="http://localhost:5678"
+readonly CONTAINER_SUCCESS_STATUS="running"
+readonly MAX_WAIT_TIME=5
+readonly MAX_RETRIES=10
+
+source "$(dirname "$0")/common.sh"
 
 ################################################################
 #FUNCTIONS
@@ -34,8 +35,8 @@ check_container_status(){
     for ((attempt=1; attempt -le "$MAX_RETRIES"; attempt++)); do
         echo "[INFO] - checking container status attempt '$attempt'..."
 
-        app_container_status=$(docker compose ps n8n-app --format "{{.State}}")
-        db_container_status=$(docker compose ps n8n-db --format "{{.State}}")
+        app_container_status=$(docker compose -f "${RUNTIME_COMPOSE}" ps n8n-app --format "{{.State}}")
+        db_container_status=$(docker compose -f "${RUNTIME_COMPOSE}" ps n8n-db --format "{{.State}}")
 
         echo "[INFO] - App container status: $app_container_status"
         echo "[INFO] - DB container status: $db_container_status"

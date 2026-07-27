@@ -6,13 +6,15 @@
 
 set -euo pipefail
 
+source "$(dirname "$0")/common.sh"
+
 ################################################################################################
 #-----FUNCTIONS-----#
 ################################################################################################
 
 validate_argument_count(){
-    if [ $# -ne 1 ]; then 
-        echo "[WARNING] - Usage: $0 <new_compose-file>"
+    if [ $# -ne 0 ]; then 
+        echo "[WARNING] - Usage: $0"
         exit 1
     fi
 }
@@ -29,8 +31,8 @@ validate_docker_version(){
 
 
 file_check(){
-    if [ ! -f "$CANDIDATE_COMPOSE_FILE" ]; then
-        echo "[ERROR] - COMPOSE FILE '$CANDIDATE_COMPOSE_FILE' DOES NOT EXIST."
+    if [ ! -f "$CANDIDATE_COMPOSE" ]; then
+        echo "[ERROR] - COMPOSE FILE '$CANDIDATE_COMPOSE' DOES NOT EXIST."
         exit 1
     fi
 }
@@ -39,7 +41,7 @@ file_check(){
 compose_validation(){
     echo "Validating Compose file..."
 
-    if docker compose -f "$CANDIDATE_COMPOSE_FILE" config > /dev/null 2>&1; then
+    if docker compose -f "$CANDIDATE_COMPOSE" config > /dev/null 2>&1; then
         echo "[SUCCESS] - Compose Validation Completed Successfully"
     else 
         echo "[ERROR] - Validation failed"
@@ -54,8 +56,6 @@ compose_validation(){
 main (){ 
 
 validate_argument_count "$@"
-
-CANDIDATE_COMPOSE_FILE="$1"
 
 validate_docker_version
 

@@ -6,23 +6,18 @@ on:
       - main
     paths:
       - ./deploy
+      - ./scripts
+
+  workflow_dispatch:
+
+concurrency:
+  group: production-deployment
+  cancel-in-progress: false
 
 jobs:
   deploy-app:
     runs-on: ubuntu-latest
 
-    steps: 
-      - name: VM login
-        uses: appleboy/ssh-action
-        with: 
-          host: ${{secret}}
-          username: ${{secret}}
-          key: ${{secret}}
-    
-      - name: Copy compose
-        uses: appleboy/scp-action
-
-      - name: deploy on azure
-        run: |
-          docker compose pull 
-          docker compose up -d     
+    steps:
+      -name: Checkout Directory
+      uses: actions/checkout@v4  

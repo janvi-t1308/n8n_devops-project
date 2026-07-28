@@ -35,6 +35,6 @@ jobs:
 
       - name: Test SSH connection
         run: |
-          ssh -o StrictHostKeychecking=yes \
+          ssh -o StrictHostKeyChecking=yes \
           ${{ secrets.EC2_USER }}@${{ secrets.EC2_HOST }} \
           "echo 'SSH connection successful !'"

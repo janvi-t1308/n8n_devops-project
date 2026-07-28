@@ -4,9 +4,6 @@ on:
   push:
     branches:
       - main
-    paths:
-      - ./deploy
-      - ./scripts
 
   workflow_dispatch:
 
@@ -19,5 +16,5 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      -name: Checkout Directory
-      uses: actions/checkout@v4  
+      - name: Checkout Directory
+        uses: actions/checkout@v4  

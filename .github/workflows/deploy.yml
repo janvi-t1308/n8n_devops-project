@@ -19,6 +19,11 @@ jobs:
       - name: Checkout Directory
         uses: actions/checkout@v4 
 
+      - name: Runner working directory
+        run: |
+          pwd
+          ls -a
+
       - name: Create SSH directory
         run: | 
           mkdir -p ~/.ssh 
@@ -38,3 +43,21 @@ jobs:
           ssh -o StrictHostKeyChecking=yes \
           ${{ secrets.EC2_USER }}@${{ secrets.EC2_HOST }} \
           "echo 'SSH connection successful !'"
+
+      - name: Create project directory on EC2
+        run: |
+          ssh ${{ secrets.EC2_USER }}@${{ EC2_HOST }} \
+          "mkdir -p ~/n8n-devops-project"
+
+      - name: Copy deployment files to EC2 server
+        run: |
+          scp -r \
+          deploy \
+          scripts \
+          deploy.sh \
+          ${{ EC2_USER }}@${{ EC2_HOST }}:~/n8n-devops-project/
+
+      - name: checking copied deployment files
+        run: |
+          ssh ${{ secrets.EC2_USER }}@${{ secrets.EC2_HOST }} \
+          "cd ~/n8n-devops-project && ls -la"

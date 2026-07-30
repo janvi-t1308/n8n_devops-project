@@ -55,7 +55,7 @@ jobs:
           deploy \
           scripts \
           deploy.sh \
-          ${{ EC2_USER }}@${{ EC2_HOST }}:~/n8n-devops-project/
+          ${{ secrets.EC2_USER }}@${{ secrets.EC2_HOST }}:~/n8n-devops-project/
 
       - name: checking copied deployment files
         run: |

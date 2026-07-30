@@ -12,7 +12,7 @@
 set -euo pipefail
 
 readonly CONTAINER_SUCCESS_STATUS="running"
-readonly MAX_WAIT_TIME=5
+readonly MAX_WAIT_TIME=20
 readonly MAX_RETRIES=10
 
 source "$(dirname "$0")/common.sh"

@@ -61,3 +61,17 @@ jobs:
         run: |
           ssh ${{ secrets.EC2_USER }}@${{ secrets.EC2_HOST }} \
           "cd ~/n8n-devops-project && ls -la"
+
+      - name: running deployment
+        run: |
+          ssh ${{ secrets.EC2_USER }}@${{ secrets.EC2_HOST }} << 'EFO'
+
+            set -e
+
+            cd ~/n8n-devops-project
+            chmod +x deploy.sh
+            chmod +x scripts/*.sh
+
+            ./deploy.sh
+
+          EOF

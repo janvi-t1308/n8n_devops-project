@@ -15,6 +15,7 @@ source "${PROJECT_DIR}/.env"
 set +a
 
 readonly CANDIDATE_COMPOSE="${PROJECT_DIR}/deploy/docker-compose.yml"
+readonly RUNTIME_DIR="${PROJECT_DIR}/runtime"
 readonly BACKUP_DIR="${RUNTIME_DIR}/backup"
 readonly COMPOSE_BACKUP_DIR="${BACKUP_DIR}/compose-backup"
 readonly APP_BACKUP_DIR="${BACKUP_DIR}/app-backup"

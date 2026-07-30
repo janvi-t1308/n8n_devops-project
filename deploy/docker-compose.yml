@@ -6,7 +6,7 @@ services:
     ports: 
       - 5678:5678
     env_file:
-      - .env
+      - n8n-devops-project/.env
     depends_on: 
       n8n-db:
         condition: service_healthy

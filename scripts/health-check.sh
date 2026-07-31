@@ -32,7 +32,7 @@ validate_argument_count(){
 
 check_container_status(){
 
-    for ((attempt=1; attempt -le "$MAX_RETRIES"; attempt++)); do
+    for ((attempt=1; attempt <= "$MAX_RETRIES"; attempt++)); do
         echo "[INFO] - checking container status attempt '$attempt'..."
 
         app_container_status=$(docker compose -f "${RUNTIME_COMPOSE}" ps n8n-app --format "{{.State}}")
@@ -61,7 +61,7 @@ check_health(){
 
     echo "[INFO] - Checking app health..."
     
-    for (( attempt=1; attempt -le "$MAX_RETRIES"; attempt++ )); do
+    for (( attempt=1; attempt <= "$MAX_RETRIES"; attempt++ )); do
 
         echo "[INFO] - '$attempt' attempt to check app health"
 
